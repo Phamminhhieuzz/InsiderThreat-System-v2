@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using InsiderThreat.Server.Hubs;
@@ -78,6 +79,7 @@ public class WatchdogController : ControllerBase
     /// Web dashboard gọi để lấy trạng thái tất cả Watchdog.
     /// GET /api/watchdog/status
     /// </summary>
+    [Authorize]
     [HttpGet("status")]
     public IActionResult GetStatus()
     {

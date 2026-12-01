@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using InsiderThreat.Shared;
 using Microsoft.AspNetCore.SignalR;
@@ -63,6 +64,7 @@ namespace InsiderThreat.Server.Controllers
         }
 
         // 2. API Lấy logs với filter (GET api/logs?type=FileAccess&limit=20)
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetRecentLogs([FromQuery] string? type, [FromQuery] int limit = 20)
         {
